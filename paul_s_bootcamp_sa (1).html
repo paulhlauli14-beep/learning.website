@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paul's Bootcamp.sa — Coding, Math, Science & Robotics Lab</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & LIGHT THEME BASE
+       ========================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --indigo: #4f46e5;
+      --emerald: #10b981;
+      --emerald-soft: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --radius-sm: 0.65rem;
+      --radius-md: 1rem;
+      --radius-lg: 1.5rem;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================
+       UTILITY & TYPOGRAPHY
+       ========================================================= */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .eyebrow.teal {
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+    }
+
+    .eyebrow.emerald {
+      color: #047857;
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+    }
+
+    .eyebrow.amber {
+      color: #b45309;
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .section {
+      padding: 4.25rem 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0.65rem 0 0.4rem;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 0.78rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-hover), #4338ca);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal), #0f766e);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.35);
+    }
+
+    .btn-teal:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      color: #b45309;
+      border-color: #fcd34d;
+    }
+
+    .btn-amber:hover {
+      background: #fef3c7;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      border-radius: 0.65rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================
+       1. ENTRY GATE OVERLAY (Light Frosted Backdrop)
+       ========================================================= */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.14), transparent 40%),
+        rgba(248, 250, 252, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .gate-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 590px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gate-header {
+      background: linear-gradient(135deg, #eff6ff, #f0fdfa);
+      border-bottom: 1px solid var(--border);
+      padding: 1.35rem 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .gate-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .gate-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.9rem;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.5);
+      flex-shrink: 0;
+    }
+
+    .gate-body {
+      padding: 1.5rem 1.65rem 1.65rem;
+      overflow-y: auto;
+    }
+
+    .gate-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .gate-question {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 1rem;
+      line-height: 1.35;
+    }
+
+    .gate-hint {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      border-radius: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.86rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .gate-hint.show {
+      display: block;
+    }
+
+    .gate-options {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .gate-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.82rem 1rem;
+      border-radius: 0.9rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .gate-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .gate-opt.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #065f46;
+    }
+
+    .gate-opt.incorrect {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: #9f1239;
+    }
+
+    .gate-opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 0.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .gate-feedback {
+      border-radius: 0.9rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .gate-feedback.show {
+      display: block;
+    }
+
+    .gate-feedback.ok {
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .gate-feedback.err {
+      background: var(--rose-soft);
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================
+       2. STICKY HEADER & NAV
+       ========================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 400;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand span.tld {
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 0.7rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.75rem 1.25rem 1.15rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.65rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mobile-menu a:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    /* =========================================================
+       3. HERO SECTION
+       ========================================================= */
+    .hero {
+      padding: 3.75rem 0 3.25rem;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(37, 99, 235, 0.08), transparent 36%),
+        radial-gradient(circle at 92% 20%, rgba(13, 148, 136, 0.08), transparent 36%),
+        var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.3vw, 3.35rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0.85rem 0 1.1rem;
+      color: var(--text);
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, var(--primary), var(--indigo) 55%, var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 0 1.75rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-stats-card {
+      padding: 1.65rem;
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .bar-track {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--teal), var(--emerald));
+      transition: width 0.35s ease;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .mini-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.85rem 0.65rem;
+      text-align: center;
+    }
+
+    .mini-stat .num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .mini-stat .lbl {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-top: 0.25rem;
+    }
+
+    /* =========================================================
+       4. COURSE CATALOG (16 COURSES)
+       ========================================================= */
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 300px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.62rem 0.9rem 0.62rem 2.45rem;
+      border-radius: 0.8rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-md);
+    }
+
+    .course-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .course-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.85rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-cat-web { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .badge-cat-prog { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+    .badge-cat-math { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .badge-cat-sec { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .badge-cat-rob { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+
+    .badge-diff {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .course-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 0.45rem;
+      color: var(--text);
+    }
+
+    .course-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0 0 1rem;
+      flex: 1;
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 0.55rem;
+    }
+
+    .course-prog-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .course-prog-row .bar-track {
+      flex: 1;
+      height: 8px;
+    }
+
+    .course-prog-pct {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    /* =========================================================
+       5. INTERACTIVE ROBOTICS & CIRCUIT LAB
+       ========================================================= */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .lab-tab {
+      padding: 0.65rem 1.15rem;
+      border-radius: 0.85rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+    }
+
+    .lab-tab:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .lab-tab.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: #0f766e;
+      box-shadow: 0 4px 14px -4px rgba(13, 148, 136, 0.28);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .workbench {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .workbench-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .workbench-status {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .workbench-status.ready {
+      background: var(--emerald-soft);
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background:
+        radial-gradient(#cbd5e1 1px, transparent 1px),
+        #f8fafc;
+      background-size: 18px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 1.15rem;
+      overflow: hidden;
+      padding: 0.5rem;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .wire-path {
+      fill: none;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      opacity: 0.14;
+      stroke-dasharray: 8 7;
+      transition: opacity 0.25s ease, stroke-dasharray 0.25s ease, filter 0.25s ease;
+    }
+
+    .wire-path.connected {
+      opacity: 1;
+      stroke-dasharray: none;
+      filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.22));
+    }
+
+    .sim-controls {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .wire-checklist {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .wire-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .wire-step:hover {
+      border-color: var(--teal);
+      background: #f8fafc;
+    }
+
+    .wire-step.connected {
+      border-color: #6ee7b7;
+      background: var(--emerald-soft);
+      color: #065f46;
+    }
+
+    .wire-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(15, 23, 42, 0.25);
+      flex-shrink: 0;
+    }
+
+    .code-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-header {
+      padding: 0.9rem 1.15rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .code-body {
+      margin: 0;
+      padding: 1.15rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: #1e293b;
+      background: #fcfdff;
+      overflow-x: auto;
+      max-height: 360px;
+    }
+
+    .sim-readout {
+      padding: 1rem 1.15rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.85rem;
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .slider-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal);
+    }
+
+    /* LED Blink animation */
+    @keyframes ledPulse {
+      0%, 100% { fill: #ef4444; filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.9)); }
+      50% { fill: #fca5a5; filter: none; }
+    }
+
+    .led-blinking {
+      animation: ledPulse 0.9s infinite;
+    }
+
+    @keyframes wheelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .wheel-spinning {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: wheelSpin 1.1s linear infinite;
+    }
+
+    /* =========================================================
+       6. BOOTCAMP ARCADE (LEARNING GAME)
+       ========================================================= */
+    .game-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.75rem;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .game-hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hud-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .hud-box .val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hud-box .lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+
+    .game-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .timer-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--amber));
+      transition: width 0.25s linear;
+    }
+
+    /* =========================================================
+       7. TRACKS, RESOURCES & FOOTER
+       ========================================================= */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .track-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.35rem;
+      padding: 1.45rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .track-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.85rem 0 1.15rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .track-list li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 900;
+      margin-right: 0.5rem;
+    }
+
+    .resources-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .resource-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 1.15rem;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+
+    .resource-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 0.75rem;
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* =========================================================
+       SYLLABUS MODAL
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      padding: 1.65rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .module-list {
+      display: grid;
+      gap: 0.55rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .module-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .module-item:hover {
+      border-color: var(--primary);
+    }
+
+    .module-item.done {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+      color: #065f46;
+      text-decoration: line-through;
+    }
+
+    .module-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .game-hud {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .progress-pill span.hide-xs {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. ENTRY GATE (LOGIC GATE)
+       ========================================================= -->
+  <div id="entryGate" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-header">
+        <div class="gate-brand">
+          <div class="gate-logo-box" aria-hidden="true">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;">Logic Gate Check-In</div>
+            <h1 id="gateTitle" style="margin:0;font-size:1.25rem;font-weight:900;color:#0f172a;">Paul's Bootcamp<span style="color:#0d9488;">.sa</span></h1>
+          </div>
+        </div>
+        <span id="gatePoolCounter" class="badge badge-cat-web">1 / 10</span>
+      </div>
+
+      <div class="gate-body">
+        <div class="gate-meta">
+          <span id="gateCategoryBadge" class="eyebrow">Programming</span>
+          <button type="button" id="gateHintBtn" class="btn btn-secondary btn-sm">Need a Hint?</button>
+        </div>
+
+        <h2 id="gateQuestion" class="gate-question">Loading question...</h2>
+        <div id="gateHintBox" class="gate-hint"></div>
+        <div id="gateOptions" class="gate-options"></div>
+        <div id="gateFeedback" class="gate-feedback"></div>
+
+        <div class="gate-actions">
+          <button type="button" id="gateNextBtn" class="btn btn-secondary btn-sm">Next Question →</button>
+          <button type="button" id="gateEnterBtn" class="btn btn-primary btn-sm" disabled>Enter Bootcamp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+        </div>
+        <span>Paul's Bootcamp<span class="tld">.sa</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#courses">Courses</a>
+        <a href="#robotics-lab">Robotics Lab</a>
+        <a href="#arcade">Learning Game</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="progress-pill" title="Overall Module Completion">
+          <span class="progress-dot"></span>
+          <span id="navProgressText">0% <span class="hide-xs">Complete</span></span>
+        </div>
+        <button type="button" id="lockGateBtn" class="btn btn-amber btn-sm">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          Lock Gate
+        </button>
+        <button type="button" id="mobileToggle" class="mobile-toggle" aria-label="Toggle Menu">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="#courses">Courses (16)</a>
+      <a href="#robotics-lab">Robotics Lab</a>
+      <a href="#arcade">Learning Game</a>
+      <a href="#tracks">Learning Tracks</a>
+      <a href="#about">About</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         3. HERO SECTION
+         ========================================================= -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow emerald">South Africa's Brightest STEM &amp; Coding Hub</span>
+          <h1>Learn Code, Math, Science &amp; <span class="accent">Robotics Engineering</span></h1>
+          <p>
+            From HTML, JavaScript, Python, C++, and Modern Java to Mathematics Standard, Physics, Cybersecurity, and hands-on Arduino, ESP32, and Raspberry Pi circuit building — all in one crisp workspace.
+          </p>
+          <div class="hero-ctas">
+            <a href="#courses" class="btn btn-primary">Explore 16 Courses</a>
+            <a href="#robotics-lab" class="btn btn-teal">Open Robotics Lab</a>
+            <a href="#arcade" class="btn btn-secondary">Play Bootcamp Arcade</a>
+          </div>
+        </div>
+
+        <div class="hero-stats-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.65rem;">
+            <strong style="font-size:1.05rem;">Your Overall Progress</strong>
+            <span id="heroProgressPct" style="font-weight:900;color:#2563eb;">0%</span>
+          </div>
+          <div class="bar-track">
+            <div id="heroProgressBar" class="bar-fill"></div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <div class="num" id="statCoursesCount">16</div>
+              <div class="lbl">Courses</div>
+            </div>
+            <div class="mini-stat">
+              <div class="num" id="statModulesDone" style="color:#10b981;">0</div>
+              <div class="lbl">Modules Done</div>
+            </div>
+            <div class="mini-stat">
+              <div class="num" id="statXpBadge" style="color:#f59e0b;">0</div>
+              <div class="lbl">Arcade XP</div>
+            </div>
+          </div>
+          <p style="font-size:0.78rem;color:#64748b;margin:1rem 0 0;">
+            All module checklists and Arcade XP save automatically to your browser's <code>localStorage</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. EXPANDED COURSE CATALOG (16 COURSES)
+         ========================================================= -->
+    <section id="courses" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Expanded Curriculum</span>
+            <h2 class="section-title">All 16 Bootcamp Courses</h2>
+            <p class="section-sub">Filter by category or search any keyword. Click <strong>View Syllabus</strong> to check off modules and track live completion.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div id="filterPills" class="filter-pills" role="tablist" aria-label="Course categories"></div>
+          <div class="search-wrap">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="courseSearch" class="search-input" placeholder="Search courses (e.g., C++, Physics, ESP32)..." aria-label="Search courses" />
+          </div>
+        </div>
+
+        <div id="coursesGrid" class="courses-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. INTERACTIVE ROBOTICS & CIRCUIT LAB
+         ========================================================= -->
+    <section id="robotics-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow teal">Hands-On Virtual Workbench</span>
+            <h2 class="section-title">Interactive Robotics &amp; Circuit Lab</h2>
+            <p class="section-sub">Select a microcontroller board, snap each color-coded jumper wire onto the proper pins, and run the live simulation with matching real-world code.</p>
+          </div>
+        </div>
+
+        <div id="labTabs" class="lab-tabs"></div>
+
+        <div class="lab-grid">
+          <!-- Workbench SVG & Controls -->
+          <div class="workbench">
+            <div class="workbench-top">
+              <div>
+                <h3 id="labProjectTitle" style="margin:0;font-size:1.15rem;font-weight:800;">Arduino Uno: LED Blink Circuit</h3>
+                <p id="labProjectDesc" style="margin:0.2rem 0 0;font-size:0.84rem;color:#475569;">Connect the red power/signal and black ground wires to complete the LED circuit.</p>
+              </div>
+              <span id="labStatusBadge" class="workbench-status">0 / 2 Wires Connected</span>
+            </div>
+
+            <div id="svgStage" class="svg-stage"></div>
+
+            <div class="wire-checklist" id="wireChecklist"></div>
+
+            <div class="sim-controls">
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                <button type="button" id="connectAllBtn" class="btn btn-secondary btn-sm">Auto-Connect Wires</button>
+                <button type="button" id="resetWiresBtn" class="btn btn-secondary btn-sm">Reset Circuit</button>
+              </div>
+              <button type="button" id="runSimBtn" class="btn btn-teal btn-sm" disabled>▶ Run Simulation</button>
+            </div>
+          </div>
+
+          <!-- Code Panel & Live Readout -->
+          <div class="code-panel">
+            <div class="code-header">
+              <div>
+                <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#0d9488;" id="codeLangLabel">C++ (Arduino Sketch)</div>
+                <strong style="font-size:0.9rem;" id="codeFileLabel">blink_led.ino</strong>
+              </div>
+              <button type="button" id="copyCodeBtn" class="btn btn-secondary btn-sm">Copy Code</button>
+            </div>
+            <pre id="codeBlock" class="code-body"></pre>
+            <div id="simReadout" class="sim-readout">
+              <strong>Live Monitor:</strong> Connect all jumper wires and press <em>Run Simulation</em> to activate the board.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. BOOTCAMP ARCADE (LEARNING GAME)
+         ========================================================= -->
+    <section id="arcade" class="section section-alt">
+      <div class="container">
+        <div class="section-head" style="justify-content:center;text-align:center;flex-direction:column;align-items:center;">
+          <span class="eyebrow amber">Play &amp; Level Up</span>
+          <h2 class="section-title">Bootcamp Arcade</h2>
+          <p class="section-sub">Test your speed across Code, Math, Physics, Robotics &amp; Security. Earn streak multipliers and save your XP level automatically.</p>
+        </div>
+
+        <div class="game-shell">
+          <div class="game-hud">
+            <div class="hud-box">
+              <div class="val" id="gameScore">0</div>
+              <div class="lbl">Score</div>
+            </div>
+            <div class="hud-box">
+              <div class="val" id="gameStreak" style="color:#f59e0b;">x1</div>
+              <div class="lbl">Streak</div>
+            </div>
+            <div class="hud-box">
+              <div class="val" id="gameTimer">15s</div>
+              <div class="lbl">Timer</div>
+            </div>
+            <div class="hud-box">
+              <div class="val" id="gameLevel" style="color:#10b981;">Lvl 1</div>
+              <div class="lbl" id="gameXpSub">0 XP</div>
+            </div>
+          </div>
+
+          <div id="gameModes" class="game-modes"></div>
+
+          <div class="timer-track">
+            <div id="gameTimerBar" class="timer-fill"></div>
+          </div>
+
+          <div id="gameArea">
+            <div style="text-align:center;padding:1.5rem 0.5rem;">
+              <h3 style="margin:0 0 0.5rem;font-size:1.3rem;font-weight:800;">Ready for a Quick Round?</h3>
+              <p style="margin:0 0 1.25rem;color:#475569;font-size:0.95rem;">Answer 6 non-repeating questions before the timer runs out.</p>
+              <button type="button" id="startGameBtn" class="btn btn-primary">Start Arcade Round</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. LEARNING TRACKS, RESOURCES & ABOUT
+         ========================================================= -->
+    <section id="tracks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Structured Pathways</span>
+            <h2 class="section-title">Learning Tracks</h2>
+            <p class="section-sub">Follow a guided roadmap linking multiple courses together for your target career or academic goal.</p>
+          </div>
+        </div>
+
+        <div class="tracks-grid">
+          <div class="track-card">
+            <span class="badge badge-cat-web" style="align-self:flex-start;">16 Weeks</span>
+            <h3 style="margin:0.75rem 0 0.3rem;font-size:1.15rem;font-weight:800;">Full-Stack Developer</h3>
+            <p style="margin:0;font-size:0.86rem;color:#475569;">Build complete responsive websites, REST APIs, and SQL-backed web applications.</p>
+            <ul class="track-list">
+              <li>HTML Fundamentals</li>
+              <li>CSS &amp; Responsive Design</li>
+              <li>Modern JavaScript</li>
+              <li>Front-End &amp; Back-End Development</li>
+              <li>Databases &amp; SQL</li>
+            </ul>
+            <a href="#courses" class="btn btn-secondary btn-sm">Start Track</a>
+          </div>
+
+          <div class="track-card">
+            <span class="badge badge-cat-math" style="align-self:flex-start;">14 Weeks</span>
+            <h3 style="margin:0.75rem 0 0.3rem;font-size:1.15rem;font-weight:800;">Math &amp; Physics Scholar</h3>
+            <p style="margin:0;font-size:0.86rem;color:#475569;">Strengthen analytical thinking across algebra, calculus, mechanics, and science.</p>
+            <ul class="track-list">
+              <li>Mathematics Standard</li>
+              <li>Physics &amp; Mechanics</li>
+              <li>General Science &amp; Chemistry</li>
+              <li>Python Programming</li>
+            </ul>
+            <a href="#courses" class="btn btn-secondary btn-sm">Start Track</a>
+          </div>
+
+          <div class="track-card">
+            <span class="badge badge-cat-rob" style="align-self:flex-start;">15 Weeks</span>
+            <h3 style="margin:0.75rem 0 0.3rem;font-size:1.15rem;font-weight:800;">Robotics &amp; IoT Engineer</h3>
+            <p style="margin:0;font-size:0.86rem;color:#475569;">Wire real sensors, program microcontrollers, and build wireless rover projects.</p>
+            <ul class="track-list">
+              <li>Arduino Development</li>
+              <li>ESP32 IoT &amp; Wireless</li>
+              <li>Raspberry Pi &amp; Robotics Engineering</li>
+              <li>C++ Programming</li>
+            </ul>
+            <a href="#robotics-lab" class="btn btn-secondary btn-sm">Open Lab</a>
+          </div>
+
+          <div class="track-card">
+            <span class="badge badge-cat-sec" style="align-self:flex-start;">12 Weeks</span>
+            <h3 style="margin:0.75rem 0 0.3rem;font-size:1.15rem;font-weight:800;">Cybersecurity Analyst</h3>
+            <p style="margin:0;font-size:0.86rem;color:#475569;">Defend networks, audit Linux systems, and secure modern web applications.</p>
+            <ul class="track-list">
+              <li>Cybersecurity Fundamentals</li>
+              <li>Linux &amp; Networking Basics</li>
+              <li>Python Programming</li>
+              <li>Modern Java</li>
+            </ul>
+            <a href="#courses" class="btn btn-secondary btn-sm">Start Track</a>
+          </div>
+        </div>
+
+        <div id="about" style="margin-top:3.5rem;">
+          <span class="eyebrow">Quick Study Resources</span>
+          <h3 style="font-size:1.55rem;font-weight:800;margin:0.65rem 0 0.35rem;">Reference Hub</h3>
+          <p style="margin:0;color:#475569;font-size:0.95rem;">Keep these essentials close while coding, solving equations, or wiring circuits.</p>
+
+          <div class="resources-strip">
+            <div class="resource-item">
+              <div class="resource-num">01</div>
+              <div>
+                <strong style="display:block;font-size:0.95rem;margin-bottom:0.2rem;">Cheat Sheets</strong>
+                <span style="font-size:0.84rem;color:#475569;">HTML5 tags, CSS Flexbox/Grid, Git commands, Python list comprehensions, and SQL JOIN syntax.</span>
+              </div>
+            </div>
+            <div class="resource-item">
+              <div class="resource-num" style="background:#fffbeb;color:#b45309;">02</div>
+              <div>
+                <strong style="display:block;font-size:0.95rem;margin-bottom:0.2rem;">Formula Reference</strong>
+                <span style="font-size:0.84rem;color:#475569;">Quadratic formula, trigonometry ratios, kinematics (v = u + at), Ohm's Law (V = IR), and wave speed.</span>
+              </div>
+            </div>
+            <div class="resource-item">
+              <div class="resource-num" style="background:#f0fdfa;color:#0f766e;">03</div>
+              <div>
+                <strong style="display:block;font-size:0.95rem;margin-bottom:0.2rem;">Pinout Guide</strong>
+                <span style="font-size:0.84rem;color:#475569;">Arduino Uno 5V/GND/D13, ESP32 3.3V/GPIO4, and Raspberry Pi BCM GPIO17/GPIO23 safety notes.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#0f172a;font-size:1rem;">Paul's Bootcamp<span style="color:#0d9488;">.sa</span></strong>
+        <div style="font-size:0.8rem;margin-top:0.2rem;">Interactive STEM, Coding &amp; Robotics Platform • Progress saved locally.</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:1.15rem;font-weight:600;">
+        <a href="#courses">Courses</a>
+        <a href="#robotics-lab">Robotics Lab</a>
+        <a href="#arcade">Arcade</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#home">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       COURSE SYLLABUS MODAL
+       ========================================================= -->
+  <div id="syllabusModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close modal">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT APPLICATION
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         STORAGE KEYS
+         --------------------------------------------------------- */
+      const STORAGE_MODULES = 'pauls_bootcamp_modules_v2';
+      const STORAGE_XP = 'pauls_bootcamp_arcade_xp_v2';
+
+      /* ---------------------------------------------------------
+         1. ENTRY GATE QUESTION BANK (10 VARIED QUESTIONS)
+         --------------------------------------------------------- */
+      const gateQuestions = [
+        {
+          id: 'g1',
+          category: 'Programming',
+          q: 'Which data structure operates on a Last-In, First-Out (LIFO) principle?',
+          hint: 'Think of a pile of plates where you take the top plate off first.',
+          options: ['Queue', 'Stack', 'Linked List', 'Binary Tree'],
+          answer: 1,
+          explain: 'A Stack is LIFO: the last element pushed onto the stack is the first one popped off.'
+        },
+        {
+          id: 'g2',
+          category: 'Web & HTML',
+          q: 'What does HTML stand for?',
+          hint: 'It is the standard markup language used to structure web pages.',
+          options: ['HyperText Markup Language', 'HighTech Machine Logic', 'Home Tool Markup Layer', 'Hyperlink Transfer Mode'],
+          answer: 0,
+          explain: 'HTML (HyperText Markup Language) defines headings, paragraphs, links, and layout structure.'
+        },
+        {
+          id: 'g3',
+          category: 'Math',
+          q: 'If 3x + 5 = 20, what is the value of x?',
+          hint: 'Subtract 5 from both sides first, then divide by 3.',
+          options: ['3', '5', '7', '15'],
+          answer: 1,
+          explain: '3x = 20 - 5 = 15, so x = 15 ÷ 3 = 5.'
+        },
+        {
+          id: 'g4',
+          category: 'Physics',
+          q: 'According to Ohm\'s Law (V = I × R), what is the voltage if current is 2 A and resistance is 5 Ω?',
+          hint: 'Multiply current (I) by resistance (R).',
+          options: ['2.5 V', '7 V', '10 V', '25 V'],
+          answer: 2,
+          explain: 'V = I × R = 2 A × 5 Ω = 10 Volts.'
+        },
+        {
+          id: 'g5',
+          category: 'Robotics',
+          q: 'Which jumper wire color is conventionally used for Ground (GND) in electronics?',
+          hint: 'Red is typically power (VCC), while this dark color represents ground.',
+          options: ['Black', 'Red', 'Yellow', 'Orange'],
+          answer: 0,
+          explain: 'Black (or sometimes brown) is standard for Ground (GND), while red is used for positive voltage.'
+        },
+        {
+          id: 'g6',
+          category: 'Logic',
+          q: 'In boolean logic, what is the result of: TRUE AND FALSE?',
+          hint: 'An AND gate only outputs TRUE when both inputs are TRUE.',
+          options: ['TRUE', 'FALSE', 'NULL', 'UNDEFINED'],
+          answer: 1,
+          explain: 'TRUE AND FALSE evaluates to FALSE because both inputs must be TRUE for AND.'
+        },
+        {
+          id: 'g7',
+          category: 'Security',
+          q: 'Which protocol encrypts web traffic between your browser and a website?',
+          hint: 'Look for the padlock icon in your browser address bar.',
+          options: ['HTTP', 'FTP', 'HTTPS', 'TELNET'],
+          answer: 2,
+          explain: 'HTTPS uses TLS/SSL encryption to protect data sent over the web.'
+        },
+        {
+          id: 'g8',
+          category: 'IoT',
+          q: 'Which microcontroller is famous for having built-in Wi-Fi and Bluetooth at a low cost?',
+          hint: 'It is widely used in smart home temperature and wireless sensor projects.',
+          options: ['ESP32', 'ATtiny85', 'Arduino Uno R3', '555 Timer IC'],
+          answer: 0,
+          explain: 'The ESP32 includes integrated Wi-Fi and Bluetooth, making it ideal for IoT projects.'
+        },
+        {
+          id: 'g9',
+          category: 'Science',
+          q: 'What is the chemical symbol for Water?',
+          hint: 'Two hydrogen atoms bonded to one oxygen atom.',
+          options: ['CO2', 'O2', 'H2O', 'NaCl'],
+          answer: 2,
+          explain: 'H2O represents two hydrogen (H) atoms and one oxygen (O) atom.'
+        },
+        {
+          id: 'g10',
+          category: 'Databases',
+          q: 'Which SQL command is used to retrieve data from a database table?',
+          hint: 'It is the most common read query in SQL.',
+          options: ['DELETE', 'SELECT', 'DROP', 'ALTER'],
+          answer: 1,
+          explain: 'SELECT queries and returns rows from one or more database tables.'
+        }
+      ];
+
+      let seenGateIds = [];
+      let currentGateQ = null;
+      let gateUnlocked = false;
+
+      const entryGate = document.getElementById('entryGate');
+      const gateQuestion = document.getElementById('gateQuestion');
+      const gateCategoryBadge = document.getElementById('gateCategoryBadge');
+      const gatePoolCounter = document.getElementById('gatePoolCounter');
+      const gateHintBtn = document.getElementById('gateHintBtn');
+      const gateHintBox = document.getElementById('gateHintBox');
+      const gateOptions = document.getElementById('gateOptions');
+      const gateFeedback = document.getElementById('gateFeedback');
+      const gateNextBtn = document.getElementById('gateNextBtn');
+      const gateEnterBtn = document.getElementById('gateEnterBtn');
+      const lockGateBtn = document.getElementById('lockGateBtn');
+
+      function pickNextGateQuestion() {
+        if (seenGateIds.length >= gateQuestions.length) {
+          seenGateIds = [];
+        }
+        const remaining = gateQuestions.filter(q => !seenGateIds.includes(q.id));
+        const next = remaining[Math.floor(Math.random() * remaining.length)];
+        seenGateIds.push(next.id);
+        return next;
+      }
+
+      function renderGateQuestion() {
+        currentGateQ = pickNextGateQuestion();
+        gateQuestion.textContent = currentGateQ.q;
+        gateCategoryBadge.textContent = currentGateQ.category;
+        gatePoolCounter.textContent = `${seenGateIds.length} / ${gateQuestions.length}`;
+        gateHintBox.textContent = 'Hint: ' + currentGateQ.hint;
+        gateHintBox.classList.remove('show');
+        gateFeedback.className = 'gate-feedback';
+        gateFeedback.textContent = '';
+        gateOptions.innerHTML = '';
+
+        currentGateQ.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gate-opt';
+          btn.innerHTML = `<span class="gate-opt-key">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+          btn.addEventListener('click', () => handleGateChoice(idx, btn));
+          gateOptions.appendChild(btn);
+        });
+      }
+
+      function handleGateChoice(idx, clickedBtn) {
+        const allBtns = gateOptions.querySelectorAll('.gate-opt');
+        allBtns.forEach(b => (b.disabled = true));
+        const isCorrect = idx === currentGateQ.answer;
+
+        if (isCorrect) {
+          clickedBtn.classList.add('correct');
+          gateFeedback.className = 'gate-feedback show ok';
+          gateFeedback.innerHTML = `<strong>Correct!</strong> ${currentGateQ.explain}`;
+          gateUnlocked = true;
+          gateEnterBtn.disabled = false;
+        } else {
+          clickedBtn.classList.add('incorrect');
+          allBtns[currentGateQ.answer].classList.add('correct');
+          gateFeedback.className = 'gate-feedback show err';
+          gateFeedback.innerHTML = `<strong>Not quite.</strong> ${currentGateQ.explain} Try another question to unlock!`;
+        }
+      }
+
+      gateHintBtn.addEventListener('click', () => {
+        gateHintBox.classList.toggle('show');
+      });
+
+      gateNextBtn.addEventListener('click', renderGateQuestion);
+
+      gateEnterBtn.addEventListener('click', () => {
+        entryGate.classList.add('hidden');
+      });
+
+      lockGateBtn.addEventListener('click', () => {
+        gateUnlocked = false;
+        gateEnterBtn.disabled = true;
+        renderGateQuestion();
+        entryGate.classList.remove('hidden');
+      });
+
+      /* ---------------------------------------------------------
+         2. EXPANDED COURSE CATALOG (EXACTLY 16 COURSES)
+         --------------------------------------------------------- */
+      const courses = [
+        {
+          id: 'html-fund',
+          title: 'HTML Fundamentals',
+          category: 'Web & Full-Stack',
+          catClass: 'badge-cat-web',
+          icon: '🌐',
+          iconBg: '#eff6ff',
+          difficulty: 'Beginner',
+          duration: '2 Weeks',
+          desc: 'Structure modern, accessible web pages using semantic HTML5 elements, forms, tables, and media.',
+          modules: ['HTML Document Structure', 'Headings, Links & Images', 'Lists & Tables', 'Forms & Input Validation', 'Semantic HTML5 & Accessibility']
+        },
+        {
+          id: 'css-resp',
+          title: 'CSS & Responsive Design',
+          category: 'Web & Full-Stack',
+          catClass: 'badge-cat-web',
+          icon: '🎨',
+          iconBg: '#eff6ff',
+          difficulty: 'Beginner',
+          duration: '3 Weeks',
+          desc: 'Style crisp interfaces with the box model, Flexbox, CSS Grid, fluid typography, and media queries.',
+          modules: ['Selectors & Box Model', 'Colors, Fonts & Spacing', 'Flexbox Layouts', 'CSS Grid Systems', 'Responsive Breakpoints']
+        },
+        {
+          id: 'modern-js',
+          title: 'Modern JavaScript',
+          category: 'Web & Full-Stack',
+          catClass: 'badge-cat-web',
+          icon: '⚡',
+          iconBg: '#fefce8',
+          difficulty: 'Intermediate',
+          duration: '4 Weeks',
+          desc: 'Bring pages to life with ES6+ syntax, DOM manipulation, events, async/await, and REST API fetching.',
+          modules: ['Variables & Data Types', 'Functions & Arrow Syntax', 'Arrays, Objects & Loops', 'DOM Events & State', 'Promises & Fetch API']
+        },
+        {
+          id: 'fe-be-dev',
+          title: 'Front-End & Back-End Development',
+          category: 'Web & Full-Stack',
+          catClass: 'badge-cat-web',
+          icon: '🧩',
+          iconBg: '#eff6ff',
+          difficulty: 'Intermediate',
+          duration: '6 Weeks',
+          desc: 'Connect interactive front-end interfaces to Node.js/Express REST APIs, authentication, and deployment.',
+          modules: ['Component Architecture', 'HTTP & RESTful Design', 'Express Routing & Middleware', 'Auth & Sessions', 'Deployment & CI/CD']
+        },
+        {
+          id: 'db-sql',
+          title: 'Databases & SQL',
+          category: 'Web & Full-Stack',
+          catClass: 'badge-cat-web',
+          icon: '🗄️',
+          iconBg: '#eff6ff',
+          difficulty: 'Beginner',
+          duration: '3 Weeks',
+          desc: 'Model relational schemas and write fast SQL queries with SELECT, JOIN, GROUP BY, and indexing.',
+          modules: ['Relational Tables & Keys', 'CRUD Operations', 'Filtering & Sorting', 'INNER & LEFT JOINs', 'Aggregations & Indexes']
+        },
+        {
+          id: 'python-prog',
+          title: 'Python Programming',
+          category: 'Programming',
+          catClass: 'badge-cat-prog',
+          icon: '🐍',
+          iconBg: '#eef2ff',
+          difficulty: 'Beginner',
+          duration: '4 Weeks',
+          desc: 'Automate tasks, manipulate data, and learn core computer science concepts with clean Python code.',
+          modules: ['Python Basics & Types', 'Conditionals & Loops', 'Lists, Tuples & Dicts', 'Functions & Modules', 'File I/O & Automation']
+        },
+        {
+          id: 'cpp-prog',
+          title: 'C++ Programming',
+          category: 'Programming',
+          catClass: 'badge-cat-prog',
+          icon: '⚙️',
+          iconBg: '#eef2ff',
+          difficulty: 'Intermediate',
+          duration: '5 Weeks',
+          desc: 'Master high-performance programming, pointers, memory management, OOP, and STL containers.',
+          modules: ['Syntax & Compilation', 'Control Flow & Functions', 'Pointers & References', 'Classes & OOP', 'STL Vectors & Algorithms']
+        },
+        {
+          id: 'modern-java',
+          title: 'Modern Java',
+          category: 'Programming',
+          catClass: 'badge-cat-prog',
+          icon: '☕',
+          iconBg: '#eef2ff',
+          difficulty: 'Intermediate',
+          duration: '5 Weeks',
+          desc: 'Build reliable object-oriented applications using Java classes, collections, streams, and exception handling.',
+          modules: ['JVM & Java Basics', 'OOP & Inheritance', 'Interfaces & Generics', 'Collections & Streams', 'Unit Testing Basics']
+        },
+        {
+          id: 'cyber-sec',
+          title: 'Cybersecurity Fundamentals',
+          category: 'Security & Systems',
+          catClass: 'badge-cat-sec',
+          icon: '🛡️',
+          iconBg: '#fff1f2',
+          difficulty: 'Beginner',
+          duration: '4 Weeks',
+          desc: 'Understand threats, encryption, OWASP web vulnerabilities, password hygiene, and defensive strategy.',
+          modules: ['CIA Triad & Threats', 'Cryptography Basics', 'Phishing & Social Defense', 'OWASP Top 10 Overview', 'Incident Response Basics']
+        },
+        {
+          id: 'linux-net',
+          title: 'Linux & Networking Basics',
+          category: 'Security & Systems',
+          catClass: 'badge-cat-sec',
+          icon: '🖥️',
+          iconBg: '#fff1f2',
+          difficulty: 'Beginner',
+          duration: '3 Weeks',
+          desc: 'Navigate the Linux terminal, manage file permissions, and learn IP addressing, DNS, and TCP/UDP.',
+          modules: ['Shell Commands & Files', 'Users & Permissions', 'OSI & TCP/IP Models', 'IPv4, Subnets & DNS', 'SSH & Firewall Basics']
+        },
+        {
+          id: 'math-std',
+          title: 'Mathematics Standard',
+          category: 'Math & Science',
+          catClass: 'badge-cat-math',
+          icon: '📐',
+          iconBg: '#fffbeb',
+          difficulty: 'All Levels',
+          duration: '6 Weeks',
+          desc: 'Build rock-solid mastery in algebra, geometry, trigonometry, functions, and introductory calculus.',
+          modules: ['Algebra & Equations', 'Linear & Quadratic Functions', 'Euclidean Geometry', 'Trigonometry Ratios', 'Calculus & Derivatives Basics']
+        },
+        {
+          id: 'physics-mech',
+          title: 'Physics & Mechanics',
+          category: 'Math & Science',
+          catClass: 'badge-cat-math',
+          icon: '🚀',
+          iconBg: '#fffbeb',
+          difficulty: 'Intermediate',
+          duration: '5 Weeks',
+          desc: 'Explore kinematics, Newton\'s laws of motion, energy, electricity circuits, and wave behavior.',
+          modules: ['Vectors & Kinematics', 'Forces & Newton\'s Laws', 'Work, Energy & Power', 'Electricity & Ohm\'s Law', 'Waves, Sound & Optics']
+        },
+        {
+          id: 'gen-sci',
+          title: 'General Science & Chemistry',
+          category: 'Math & Science',
+          catClass: 'badge-cat-math',
+          icon: '🧪',
+          iconBg: '#fffbeb',
+          difficulty: 'Beginner',
+          duration: '4 Weeks',
+          desc: 'Understand atomic structure, chemical reactions, the scientific method, and core biology fundamentals.',
+          modules: ['The Scientific Method', 'Atoms & Periodic Table', 'Chemical Bonding & Reactions', 'Acids, Bases & Solutions', 'Cell Biology Foundations']
+        },
+        {
+          id: 'arduino-dev',
+          title: 'Arduino Development',
+          category: 'Robotics & IoT',
+          catClass: 'badge-cat-rob',
+          icon: '🔌',
+          iconBg: '#f0fdfa',
+          difficulty: 'Beginner',
+          duration: '4 Weeks',
+          desc: 'Write Arduino C++ sketches to control LEDs, buttons, motors, and sensors on breadboards.',
+          modules: ['Arduino Uno Pinout', 'Digital I/O & LED Blink', 'Analog Sensors & PWM', 'Servo & DC Motors', 'Serial Monitor Debugging']
+        },
+        {
+          id: 'esp32-iot',
+          title: 'ESP32 IoT & Wireless',
+          category: 'Robotics & IoT',
+          catClass: 'badge-cat-rob',
+          icon: '📡',
+          iconBg: '#f0fdfa',
+          difficulty: 'Intermediate',
+          duration: '4 Weeks',
+          desc: 'Connect environmental sensors like DHT22 over Wi-Fi and Bluetooth to live web dashboards.',
+          modules: ['ESP32 Architecture (3.3V)', 'DHT22 Sensor Interfacing', 'Wi-Fi Station Setup', 'HTTP & MQTT Telemetry', 'Web Dashboard Hosting']
+        },
+        {
+          id: 'rpi-robotics',
+          title: 'Raspberry Pi & Robotics Engineering',
+          category: 'Robotics & IoT',
+          catClass: 'badge-cat-rob',
+          icon: '🤖',
+          iconBg: '#f0fdfa',
+          difficulty: 'Advanced',
+          duration: '6 Weeks',
+          desc: 'Engineer autonomous rovers using Raspberry Pi GPIO, Python, ultrasonic distance sensors, and motor drivers.',
+          modules: ['Raspberry Pi OS & GPIO', 'HC-SR04 Ultrasonic Sensor', 'Motor Driver H-Bridge', 'Obstacle Avoidance Logic', 'Autonomous Rover Build']
+        }
+      ];
+
+      const categories = [
+        'All (16)',
+        'Web & Full-Stack',
+        'Programming',
+        'Math & Science',
+        'Security & Systems',
+        'Robotics & IoT'
+      ];
+
+      let activeCategory = 'All (16)';
+      let searchTerm = '';
+      let completedModules = loadJson(STORAGE_MODULES, {});
+
+      function loadJson(key, fallback) {
+        try {
+          const val = JSON.parse(localStorage.getItem(key));
+          return val && typeof val === 'object' ? val : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJson(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch {
+          // ignore storage quota errors
+        }
+      }
+
+      function getCourseProgress(course) {
+        const doneArr = completedModules[course.id] || [];
+        const done = doneArr.length;
+        const total = course.modules.length;
+        return { done, total, pct: Math.round((done / total) * 100) };
+      }
+
+      function updateOverallStats() {
+        let totalMods = 0;
+        let doneMods = 0;
+        courses.forEach(c => {
+          totalMods += c.modules.length;
+          doneMods += (completedModules[c.id] || []).length;
+        });
+        const pct = totalMods ? Math.round((doneMods / totalMods) * 100) : 0;
+        document.getElementById('navProgressText').innerHTML = `${pct}% <span class="hide-xs">Complete</span>`;
+        document.getElementById('heroProgressPct').textContent = `${pct}%`;
+        document.getElementById('heroProgressBar').style.width = `${pct}%`;
+        document.getElementById('statModulesDone').textContent = doneMods;
+      }
+
+      const filterPillsEl = document.getElementById('filterPills');
+      const coursesGridEl = document.getElementById('coursesGrid');
+      const courseSearchEl = document.getElementById('courseSearch');
+
+      function renderFilterPills() {
+        filterPillsEl.innerHTML = '';
+        categories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill' + (cat === activeCategory ? ' active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderFilterPills();
+            renderCourses();
+          });
+          filterPillsEl.appendChild(btn);
+        });
+      }
+
+      function renderCourses() {
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = courses.filter(c => {
+          const matchCat = activeCategory === 'All (16)' || c.category === activeCategory;
+          const matchSearch =
+            !q ||
+            c.title.toLowerCase().includes(q) ||
+            c.desc.toLowerCase().includes(q) ||
+            c.category.toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        coursesGridEl.innerHTML = '';
+        if (!filtered.length) {
+          coursesGridEl.innerHTML = `<div class="card" style="grid-column:1/-1;padding:2rem;text-align:center;color:#64748b;">No courses match "<strong>${searchTerm}</strong>". Try a different keyword.</div>`;
+          return;
+        }
+
+        filtered.forEach(course => {
+          const prog = getCourseProgress(course);
+          const card = document.createElement('article');
+          card.className = 'course-card';
+          card.innerHTML = `
+            <div class="course-top">
+              <div class="course-icon" style="background:${course.iconBg};">${course.icon}</div>
+              <div class="badges">
+                <span class="badge ${course.catClass}">${course.category}</span>
+                <span class="badge badge-diff">${course.difficulty}</span>
+              </div>
+            </div>
+            <h3 class="course-title">${course.title}</h3>
+            <p class="course-desc">${course.desc}</p>
+            <div class="course-meta">
+              <span>⏱ ${course.duration}</span>
+              <span>📚 ${prog.done}/${prog.total} Modules</span>
+            </div>
+            <div class="course-prog-row">
+              <div class="bar-track"><div class="bar-fill" style="width:${prog.pct}%"></div></div>
+              <span class="course-prog-pct">${prog.pct}%</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;">View Syllabus</button>
+          `;
+          card.querySelector('button').addEventListener('click', () => openSyllabus(course));
+          coursesGridEl.appendChild(card);
+        });
+      }
+
+      courseSearchEl.addEventListener('input', e => {
+        searchTerm = e.target.value;
+        renderCourses();
+      });
+
+      /* Syllabus Modal */
+      const syllabusModal = document.getElementById('syllabusModal');
+      const modalBody = document.getElementById('modalBody');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      function openSyllabus(course) {
+        const doneArr = completedModules[course.id] || [];
+        const prog = getCourseProgress(course);
+        modalBody.innerHTML = `
+          <span class="badge ${course.catClass}">${course.category}</span>
+          <h3 id="modalTitle" style="font-size:1.55rem;font-weight:900;margin:0.55rem 0 0.35rem;">${course.icon} ${course.title}</h3>
+          <p style="margin:0 0 1rem;color:#475569;font-size:0.94rem;">${course.desc}</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:0.4rem;">
+            <span>Module Checklist (${prog.done}/${prog.total})</span>
+            <span style="color:#10b981;">${prog.pct}%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${prog.pct}%"></div></div>
+          <div class="module-list" id="modalModuleList"></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.65rem;">
+            <button type="button" id="resetCourseBtn" class="btn btn-secondary btn-sm">Reset Progress</button>
+            <button type="button" id="doneModalBtn" class="btn btn-primary btn-sm">Save &amp; Close</button>
+          </div>
+        `;
+
+        const list = modalBody.querySelector('#modalModuleList');
+        course.modules.forEach((mod, idx) => {
+          const isDone = doneArr.includes(idx);
+          const lbl = document.createElement('label');
+          lbl.className = 'module-item' + (isDone ? ' done' : '');
+          lbl.innerHTML = `<input type="checkbox" ${isDone ? 'checked' : ''} /><span>${idx + 1}. ${mod}</span>`;
+          lbl.querySelector('input').addEventListener('change', e => {
+            const set = new Set(completedModules[course.id] || []);
+            if (e.target.checked) set.add(idx);
+            else set.delete(idx);
+            completedModules[course.id] = Array.from(set);
+            saveJson(STORAGE_MODULES, completedModules);
+            updateOverallStats();
+            renderCourses();
+            openSyllabus(course);
+          });
+          list.appendChild(lbl);
+        });
+
+        modalBody.querySelector('#resetCourseBtn').addEventListener('click', () => {
+          completedModules[course.id] = [];
+          saveJson(STORAGE_MODULES, completedModules);
+          updateOverallStats();
+          renderCourses();
+          openSyllabus(course);
+        });
+
+        modalBody.querySelector('#doneModalBtn').addEventListener('click', closeSyllabus);
+        syllabusModal.classList.add('open');
+      }
+
+      function closeSyllabus() {
+        syllabusModal.classList.remove('open');
+      }
+
+      modalCloseBtn.addEventListener('click', closeSyllabus);
+      syllabusModal.addEventListener('click', e => {
+        if (e.target === syllabusModal) closeSyllabus();
+      });
+
+      /* ---------------------------------------------------------
+         3. INTERACTIVE ROBOTICS & CIRCUIT LAB
+         --------------------------------------------------------- */
+      const labProjects = [
+        {
+          id: 'arduino',
+          tabLabel: 'Arduino Uno: LED Blink',
+          title: 'Arduino Uno: LED Blink Circuit',
+          desc: 'Snap the jumper wires from D13 through a 220Ω resistor to the LED anode, and GND to the cathode.',
+          lang: 'C++ (Arduino Sketch)',
+          file: 'blink_led.ino',
+          wires: [
+            { id: 'w-d13', label: 'Yellow Wire: Pin D13 → Resistor → LED Anode (+)', color: '#eab308', d: 'M 228 96 C 295 96, 310 132, 378 132' },
+            { id: 'w-gnd', label: 'Black Wire: GND → LED Cathode (-)', color: '#0f172a', d: 'M 228 132 C 295 132, 310 186, 456 186' }
+          ],
+          code: `// Paul's Bootcamp.sa — Arduino LED Blink
+const int LED_PIN = 13;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_PIN, HIGH); // LED ON
+  delay(500);
+  digitalWrite(LED_PIN, LOW);  // LED OFF
+  delay(500);
+}`,
+          svg: `
+            <svg viewBox="0 0 600 265" aria-label="Arduino Uno LED circuit">
+              <!-- Arduino Uno Board -->
+              <rect x="28" y="34" width="212" height="196" rx="14" fill="#0d9488" stroke="#0f766e" stroke-width="3"/>
+              <rect x="16" y="76" width="34" height="44" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+              <rect x="16" y="156" width="32" height="30" rx="4" fill="#334155"/>
+              <text x="58" y="64" fill="#ffffff" font-size="14" font-weight="800" font-family="sans-serif">ARDUINO UNO</text>
+              <text x="58" y="80" fill="#ccfbf1" font-size="9" font-weight="700" font-family="monospace">ATmega328P • 5V</text>
+              <rect x="78" y="110" width="90" height="34" rx="4" fill="#1e293b"/>
+              <text x="90" y="131" fill="#94a3b8" font-size="8" font-family="monospace">ATMEGA328P</text>
+              <!-- Pin Headers -->
+              <rect x="218" y="84" width="16" height="62" rx="3" fill="#0f172a"/>
+              <circle cx="226" cy="96" r="4.5" fill="#facc15"/>
+              <text x="188" y="100" fill="#ffffff" font-size="10" font-weight="800" font-family="monospace">D13</text>
+              <circle cx="226" cy="132" r="4.5" fill="#94a3b8"/>
+              <text x="188" y="136" fill="#ffffff" font-size="10" font-weight="800" font-family="monospace">GND</text>
+              <!-- Breadboard Card -->
+              <rect x="352" y="54" width="218" height="162" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+              <text x="372" y="78" fill="#475569" font-size="11" font-weight="800" font-family="sans-serif">BREADBOARD</text>
+              <!-- Resistor -->
+              <line x1="378" y1="132" x2="432" y2="132" stroke="#64748b" stroke-width="4"/>
+              <rect x="392" y="122" width="32" height="20" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <rect x="399" y="122" width="4" height="20" fill="#dc2626"/>
+              <rect x="406" y="122" width="4" height="20" fill="#dc2626"/>
+              <rect x="413" y="122" width="4" height="20" fill="#92400e"/>
+              <text x="387" y="112" fill="#475569" font-size="9" font-weight="700" font-family="monospace">220Ω</text>
+              <!-- LED -->
+              <circle id="simLedBulb" cx="486" cy="132" r="24" fill="#fecaca" stroke="#dc2626" stroke-width="2.5"/>
+              <text x="475" y="136" fill="#7f1d1d" font-size="10" font-weight="800" font-family="sans-serif">LED</text>
+              <line x1="486" y1="156" x2="456" y2="186" stroke="#475569" stroke-width="3"/>
+              <circle cx="456" cy="186" r="5" fill="#0f172a"/>
+              <text x="466" y="191" fill="#334155" font-size="9" font-weight="700" font-family="monospace">(-)</text>
+              <line x1="432" y1="132" x2="462" y2="132" stroke="#475569" stroke-width="3"/>
+              <!-- Jumper Wires -->
+              <path id="w-d13" class="wire-path" stroke="#eab308" d="M 228 96 C 295 96, 310 132, 378 132"/>
+              <path id="w-gnd" class="wire-path" stroke="#0f172a" d="M 228 132 C 295 132, 310 186, 456 186"/>
+            </svg>`
+        },
+        {
+          id: 'esp32',
+          tabLabel: 'ESP32: Wi-Fi Temp Sensor',
+          title: 'ESP32: Smart Wi-Fi Temperature Sensor (DHT22)',
+          desc: 'Wire 3.3V (Red), GND (Black), and GPIO4 Data (Blue) to read live temperature and humidity.',
+          lang: 'C++ (ESP32 Arduino Core)',
+          file: 'esp32_dht22_wifi.ino',
+          wires: [
+            { id: 'w-3v3', label: 'Red Wire: 3.3V → DHT22 VCC', color: '#ef4444', d: 'M 228 84 C 295 84, 315 104, 392 104' },
+            { id: 'w-gnd-e', label: 'Black Wire: GND → DHT22 GND', color: '#0f172a', d: 'M 228 122 C 295 122, 315 144, 392 144' },
+            { id: 'w-data', label: 'Blue Wire: GPIO4 → DHT22 DATA', color: '#2563eb', d: 'M 228 160 C 295 160, 315 184, 392 184' }
+          ],
+          code: `// Paul's Bootcamp.sa — ESP32 + DHT22
+#include <WiFi.h>
+#include "DHT.h"
+
+#define DHTPIN 4
+#define DHTTYPE DHT22
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+}
+
+void loop() {
+  float temp = dht.readTemperature();
+  float hum  = dht.readHumidity();
+  Serial.printf("Temp: %.1f C | Hum: %.1f%%\\n", temp, hum);
+  delay(2000);
+}`,
+          svg: `
+            <svg viewBox="0 0 600 265" aria-label="ESP32 DHT22 circuit">
+              <!-- ESP32 DevKit Board -->
+              <rect x="34" y="32" width="204" height="202" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+              <rect x="66" y="54" width="106" height="82" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+              <text x="86" y="92" fill="#0f172a" font-size="11" font-weight="800" font-family="monospace">ESP-WROOM-32</text>
+              <text x="86" y="108" fill="#334155" font-size="9" font-weight="700" font-family="sans-serif">Wi-Fi • BLE</text>
+              <rect x="94" y="206" width="54" height="24" rx="4" fill="#94a3b8"/>
+              <text x="66" y="176" fill="#e2e8f0" font-size="11" font-weight="800" font-family="sans-serif">ESP32 DEVKIT</text>
+              <!-- Pin Labels -->
+              <text x="180" y="88" fill="#fca5a5" font-size="10" font-weight="800" font-family="monospace">3.3V</text>
+              <circle cx="226" cy="84" r="4.5" fill="#ef4444"/>
+              <text x="180" y="126" fill="#cbd5e1" font-size="10" font-weight="800" font-family="monospace">GND</text>
+              <circle cx="226" cy="122" r="4.5" fill="#94a3b8"/>
+              <text x="176" y="164" fill="#93c5fd" font-size="10" font-weight="800" font-family="monospace">GPIO4</text>
+              <circle cx="226" cy="160" r="4.5" fill="#3b82f6"/>
+              <!-- DHT22 Sensor -->
+              <rect x="392" y="64" width="150" height="148" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="3"/>
+              <rect x="412" y="80" width="110" height="72" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+              <text x="434" y="105" fill="#0f766e" font-size="13" font-weight="900" font-family="sans-serif">DHT22</text>
+              <text id="simDhtTemp" x="424" y="132" fill="#0f172a" font-size="14" font-weight="800" font-family="monospace">--.-°C</text>
+              <text id="simDhtHum" x="424" y="182" fill="#475569" font-size="12" font-weight="700" font-family="monospace">RH: --%</text>
+              <!-- Jumper Wires -->
+              <path id="w-3v3" class="wire-path" stroke="#ef4444" d="M 228 84 C 295 84, 315 104, 392 104"/>
+              <path id="w-gnd-e" class="wire-path" stroke="#0f172a" d="M 228 122 C 295 122, 315 144, 392 144"/>
+              <path id="w-data" class="wire-path" stroke="#2563eb" d="M 228 160 C 295 160, 315 184, 392 184"/>
+            </svg>`
+        },
+        {
+          id: 'rpi',
+          tabLabel: 'Raspberry Pi: Rover Sensor',
+          title: 'Raspberry Pi: Ultrasonic Distance Rover (HC-SR04)',
+          desc: 'Connect 5V, GND, TRIG (GPIO23), and ECHO (GPIO24) to measure obstacle distance and control rover wheels.',
+          lang: 'Python 3 (RPi.GPIO)',
+          file: 'rover_ultrasonic.py',
+          wires: [
+            { id: 'w-5v', label: 'Red Wire: 5V → HC-SR04 VCC', color: '#ef4444', d: 'M 232 78 C 295 78, 320 96, 392 96' },
+            { id: 'w-gnd-r', label: 'Black Wire: GND → HC-SR04 GND', color: '#0f172a', d: 'M 232 114 C 295 114, 320 128, 392 128' },
+            { id: 'w-trig', label: 'Green Wire: GPIO23 → TRIG', color: '#10b981', d: 'M 232 150 C 295 150, 320 160, 392 160' },
+            { id: 'w-echo', label: 'Yellow Wire: GPIO24 → ECHO', color: '#eab308', d: 'M 232 186 C 295 186, 320 192, 392 192' }
+          ],
+          code: `# Paul's Bootcamp.sa — Raspberry Pi HC-SR04
+import RPi.GPIO as GPIO, time
+
+TRIG, ECHO = 23, 24
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(TRIG, GPIO.OUT)
+GPIO.setup(ECHO, GPIO.IN)
+
+def get_distance_cm():
+    GPIO.output(TRIG, True)
+    time.sleep(0.00001)
+    GPIO.output(TRIG, False)
+    # Calculate pulse duration -> distance
+    return round(distance, 1)`,
+          svg: `
+            <svg viewBox="0 0 600 265" aria-label="Raspberry Pi ultrasonic rover circuit">
+              <!-- Raspberry Pi Board -->
+              <rect x="28" y="34" width="212" height="196" rx="14" fill="#15803d" stroke="#166534" stroke-width="3"/>
+              <text x="48" y="64" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">RASPBERRY PI 4</text>
+              <rect x="52" y="96" width="84" height="84" rx="8" fill="#1e293b"/>
+              <text x="64" y="142" fill="#cbd5e1" font-size="9" font-weight="700" font-family="monospace">BCM2711</text>
+              <!-- GPIO Pins -->
+              <text x="190" y="82" fill="#fca5a5" font-size="9" font-weight="800" font-family="monospace">5V</text>
+              <circle cx="232" cy="78" r="4.5" fill="#ef4444"/>
+              <text x="184" y="118" fill="#e2e8f0" font-size="9" font-weight="800" font-family="monospace">GND</text>
+              <circle cx="232" cy="114" r="4.5" fill="#0f172a"/>
+              <text x="166" y="154" fill="#86efac" font-size="9" font-weight="800" font-family="monospace">GPIO23</text>
+              <circle cx="232" cy="150" r="4.5" fill="#10b981"/>
+              <text x="166" y="190" fill="#fde047" font-size="9" font-weight="800" font-family="monospace">GPIO24</text>
+              <circle cx="232" cy="186" r="4.5" fill="#eab308"/>
+              <!-- HC-SR04 Sensor -->
+              <rect x="392" y="64" width="166" height="92" rx="12" fill="#2563eb" stroke="#1d4ed8" stroke-width="3"/>
+              <circle cx="436" cy="110" r="26" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+              <circle cx="514" cy="110" r="26" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+              <text x="451" y="79" fill="#ffffff" font-size="10" font-weight="800" font-family="sans-serif">HC-SR04</text>
+              <!-- Rover Wheels Indicator -->
+              <rect x="392" y="170" width="166" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <circle id="roverWheelL" cx="426" cy="199" r="18" fill="#334155" stroke="#0f172a" stroke-width="3" stroke-dasharray="6 4"/>
+              <circle id="roverWheelR" cx="524" cy="199" r="18" fill="#334155" stroke="#0f172a" stroke-width="3" stroke-dasharray="6 4"/>
+              <text id="roverStatusText" x="452" y="203" fill="#0f172a" font-size="10" font-weight="800" font-family="monospace">IDLE</text>
+              <!-- Jumper Wires -->
+              <path id="w-5v" class="wire-path" stroke="#ef4444" d="M 232 78 C 295 78, 320 96, 392 96"/>
+              <path id="w-gnd-r" class="wire-path" stroke="#0f172a" d="M 232 114 C 295 114, 320 128, 392 128"/>
+              <path id="w-trig" class="wire-path" stroke="#10b981" d="M 232 150 C 295 150, 320 160, 392 160"/>
+              <path id="w-echo" class="wire-path" stroke="#eab308" d="M 232 186 C 295 186, 320 192, 392 192"/>
+            </svg>`
+        }
+      ];
+
+      let activeLabIdx = 0;
+      let connectedWires = new Set();
+      let simRunning = false;
+      let simInterval = null;
+      let roverDist = 45;
+
+      const labTabsEl = document.getElementById('labTabs');
+      const labProjectTitle = document.getElementById('labProjectTitle');
+      const labProjectDesc = document.getElementById('labProjectDesc');
+      const labStatusBadge = document.getElementById('labStatusBadge');
+      const svgStage = document.getElementById('svgStage');
+      const wireChecklist = document.getElementById('wireChecklist');
+      const connectAllBtn = document.getElementById('connectAllBtn');
+      const resetWiresBtn = document.getElementById('resetWiresBtn');
+      const runSimBtn = document.getElementById('runSimBtn');
+      const codeLangLabel = document.getElementById('codeLangLabel');
+      const codeFileLabel = document.getElementById('codeFileLabel');
+      const codeBlock = document.getElementById('codeBlock');
+      const copyCodeBtn = document.getElementById('copyCodeBtn');
+      const simReadout = document.getElementById('simReadout');
+
+      function stopSim() {
+        simRunning = false;
+        if (simInterval) {
+          clearInterval(simInterval);
+          simInterval = null;
+        }
+      }
+
+      function renderLabTabs() {
+        labTabsEl.innerHTML = '';
+        labProjects.forEach((p, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lab-tab' + (idx === activeLabIdx ? ' active' : '');
+          btn.textContent = p.tabLabel;
+          btn.addEventListener('click', () => {
+            stopSim();
+            activeLabIdx = idx;
+            connectedWires = new Set();
+            renderLabTabs();
+            renderLab();
+          });
+          labTabsEl.appendChild(btn);
+        });
+      }
+
+      function renderLab() {
+        const proj = labProjects[activeLabIdx];
+        labProjectTitle.textContent = proj.title;
+        labProjectDesc.textContent = proj.desc;
+        svgStage.innerHTML = proj.svg;
+        codeLangLabel.textContent = proj.lang;
+        codeFileLabel.textContent = proj.file;
+        codeBlock.textContent = proj.code;
+
+        wireChecklist.innerHTML = '';
+        proj.wires.forEach(w => {
+          const isConn = connectedWires.has(w.id);
+          const wirePath = svgStage.querySelector('#' + w.id);
+          if (wirePath) wirePath.classList.toggle('connected', isConn);
+
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'wire-step' + (isConn ? ' connected' : '');
+          row.innerHTML = `
+            <span style="display:flex;align-items:center;gap:0.65rem;">
+              <span class="wire-swatch" style="background:${w.color};"></span>
+              <span>${w.label}</span>
+            </span>
+            <span>${isConn ? '✓ Connected' : 'Click to Connect'}</span>
+          `;
+          row.addEventListener('click', () => {
+            if (connectedWires.has(w.id)) connectedWires.delete(w.id);
+            else connectedWires.add(w.id);
+            stopSim();
+            renderLab();
+          });
+          wireChecklist.appendChild(row);
+        });
+
+        const total = proj.wires.length;
+        const count = connectedWires.size;
+        const ready = count === total;
+        labStatusBadge.textContent = `${count} / ${total} Wires Connected`;
+        labStatusBadge.classList.toggle('ready', ready);
+        runSimBtn.disabled = !ready;
+        runSimBtn.textContent = simRunning ? '■ Stop Simulation' : '▶ Run Simulation';
+
+        if (!simRunning) {
+          simReadout.innerHTML = ready
+            ? '<strong>Ready!</strong> All jumper wires are properly connected. Press <em>Run Simulation</em>.'
+            : '<strong>Live Monitor:</strong> Connect all jumper wires to activate the board.';
+        }
+      }
+
+      connectAllBtn.addEventListener('click', () => {
+        const proj = labProjects[activeLabIdx];
+        proj.wires.forEach(w => connectedWires.add(w.id));
+        renderLab();
+      });
+
+      resetWiresBtn.addEventListener('click', () => {
+        stopSim();
+        connectedWires = new Set();
+        renderLab();
+      });
+
+      runSimBtn.addEventListener('click', () => {
+        const proj = labProjects[activeLabIdx];
+        if (simRunning) {
+          stopSim();
+          renderLab();
+          return;
+        }
+        simRunning = true;
+        runSimBtn.textContent = '■ Stop Simulation';
+
+        if (proj.id === 'arduino') {
+          const bulb = svgStage.querySelector('#simLedBulb');
+          if (bulb) bulb.classList.add('led-blinking');
+          simReadout.innerHTML = '<strong>Simulation Running:</strong> LED on Pin <code>D13</code> is blinking at 1 Hz (500ms ON / 500ms OFF).';
+        } else if (proj.id === 'esp32') {
+          const updateDht = () => {
+            const t = (21.5 + Math.random() * 4.2).toFixed(1);
+            const h = Math.round(48 + Math.random() * 18);
+            const tEl = svgStage.querySelector('#simDhtTemp');
+            const hEl = svgStage.querySelector('#simDhtHum');
+            if (tEl) tEl.textContent = `${t}°C`;
+            if (hEl) hEl.textContent = `RH: ${h}%`;
+            simReadout.innerHTML = `<strong>Wi-Fi Telemetry:</strong> Temp = <strong>${t}°C</strong> | Humidity = <strong>${h}%</strong>`;
+          };
+          updateDht();
+          simInterval = setInterval(updateDht, 1600);
+        } else if (proj.id === 'rpi') {
+          const applyDist = () => {
+            const wL = svgStage.querySelector('#roverWheelL');
+            const wR = svgStage.querySelector('#roverWheelR');
+            const st = svgStage.querySelector('#roverStatusText');
+            const safe = roverDist > 20;
+            if (wL) wL.classList.toggle('wheel-spinning', safe);
+            if (wR) wR.classList.toggle('wheel-spinning', safe);
+            if (st) st.textContent = safe ? 'DRIVE' : 'STOP!';
+          };
+          simReadout.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+              <strong>Obstacle Distance: <span id="distVal">${roverDist}</span> cm</strong>
+              <div class="slider-wrap">
+                <input type="range" id="distSlider" min="5" max="100" value="${roverDist}" />
+              </div>
+            </div>
+          `;
+          simReadout.querySelector('#distSlider').addEventListener('input', e => {
+            roverDist = Number(e.target.value);
+            simReadout.querySelector('#distVal').textContent = roverDist;
+            applyDist();
+          });
+          applyDist();
+        }
+      });
+
+      copyCodeBtn.addEventListener('click', () => {
+        const text = codeBlock.textContent;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          copyCodeBtn.textContent = 'Copied!';
+          setTimeout(() => (copyCodeBtn.textContent = 'Copy Code'), 1400);
+        } catch {
+          copyCodeBtn.textContent = 'Select & Copy';
+        }
+        document.body.removeChild(ta);
+      });
+
+      /* ---------------------------------------------------------
+         4. BOOTCAMP ARCADE (LEARNING GAME)
+         --------------------------------------------------------- */
+      const arcadeModes = ['Mixed Arcade', 'Code & Logic', 'Math & Physics', 'Robotics & Security'];
+      const arcadeBank = [
+        { mode: 'Code & Logic', q: 'Which keyword creates a constant variable in modern JavaScript?', options: ['const', 'var', 'let', 'static'], answer: 0 },
+        { mode: 'Code & Logic', q: 'In C++, which operator is used to output text with cout?', options: ['>>', '<<', '->', '::'], answer: 1 },
+        { mode: 'Code & Logic', q: 'Which Python keyword defines a function?', options: ['func', 'function', 'def', 'fn'], answer: 2 },
+        { mode: 'Math & Physics', q: 'What is the derivative of x²?', options: ['x', '2x', 'x²', '2'], answer: 1 },
+        { mode: 'Math & Physics', q: 'What is the SI unit of Force?', options: ['Joule', 'Watt', 'Newton', 'Pascal'], answer: 2 },
+        { mode: 'Math & Physics', q: 'What is sin(90°)?', options: ['0', '0.5', '1', '-1'], answer: 2 },
+        { mode: 'Robotics & Security', q: 'What is the operating logic voltage of an ESP32?', options: ['1.8V', '3.3V', '5V', '12V'], answer: 1 },
+        { mode: 'Robotics & Security', q: 'Which attack tricks users into revealing passwords via fake emails?', options: ['DDoS', 'Phishing', 'SQL Injection', 'Buffering'], answer: 1 },
+        { mode: 'Robotics & Security', q: 'What sensor is the HC-SR04?', options: ['Temperature', 'Ultrasonic Distance', 'Gyroscope', 'Light LDR'], answer: 1 },
+        { mode: 'Code & Logic', q: 'Which language runs on the JVM?', options: ['Modern Java', 'HTML', 'CSS', 'SQL'], answer: 0 },
+        { mode: 'Math & Physics', q: 'Speed = Distance ÷ ...?', options: ['Mass', 'Time', 'Force', 'Volume'], answer: 1 },
+        { mode: 'Robotics & Security', q: 'Which Linux command lists files in the current directory?', options: ['cd', 'mkdir', 'ls', 'rm'], answer: 2 }
+      ];
+
+      let activeMode = 'Mixed Arcade';
+      let roundQuestions = [];
+      let roundIdx = 0;
+      let score = 0;
+      let streak = 1;
+      let timeLeft = 15;
+      let gameTimerId = null;
+      let totalXp = Number(localStorage.getItem(STORAGE_XP) || 0) || 0;
+
+      const gameModesEl = document.getElementById('gameModes');
+      const gameAreaEl = document.getElementById('gameArea');
+      const gameScoreEl = document.getElementById('gameScore');
+      const gameStreakEl = document.getElementById('gameStreak');
+      const gameTimerEl = document.getElementById('gameTimer');
+      const gameTimerBarEl = document.getElementById('gameTimerBar');
+      const gameLevelEl = document.getElementById('gameLevel');
+      const gameXpSubEl = document.getElementById('gameXpSub');
+
+      function updateXpUi() {
+        const lvl = Math.floor(totalXp / 100) + 1;
+        gameLevelEl.textContent = `Lvl ${lvl}`;
+        gameXpSubEl.textContent = `${totalXp} XP`;
+        document.getElementById('statXpBadge').textContent = totalXp;
+      }
+
+      function renderGameModes() {
+        gameModesEl.innerHTML = '';
+        arcadeModes.forEach(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill' + (m === activeMode ? ' active' : '');
+          btn.textContent = m;
+          btn.addEventListener('click', () => {
+            activeMode = m;
+            renderGameModes();
+          });
+          gameModesEl.appendChild(btn);
+        });
+      }
+
+      function startGame() {
+        clearInterval(gameTimerId);
+        const pool = activeMode === 'Mixed Arcade' ? arcadeBank : arcadeBank.filter(x => x.mode === activeMode);
+        roundQuestions = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+        roundIdx = 0;
+        score = 0;
+        streak = 1;
+        gameScoreEl.textContent = '0';
+        gameStreakEl.textContent = 'x1';
+        renderRoundQuestion();
+      }
+
+      function renderRoundQuestion() {
+        clearInterval(gameTimerId);
+        if (roundIdx >= roundQuestions.length) {
+          totalXp += score;
+          try { localStorage.setItem(STORAGE_XP, String(totalXp)); } catch {}
+          updateXpUi();
+          gameAreaEl.innerHTML = `
+            <div style="text-align:center;padding:1.25rem 0.5rem;">
+              <span class="eyebrow emerald">Round Complete!</span>
+              <h3 style="margin:0.75rem 0 0.35rem;font-size:1.55rem;font-weight:900;">You Scored ${score} Points</h3>
+              <p style="margin:0 0 1.25rem;color:#475569;">+${score} XP added to your profile!</p>
+              <button type="button" id="playAgainBtn" class="btn btn-primary">Play Again</button>
+            </div>
+          `;
+          gameAreaEl.querySelector('#playAgainBtn').addEventListener('click', startGame);
+          return;
+        }
+
+        const q = roundQuestions[roundIdx];
+        timeLeft = 15;
+        gameTimerEl.textContent = `${timeLeft}s`;
+        gameTimerBarEl.style.width = '100%';
+
+        gameAreaEl.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <span class="badge badge-cat-prog">${q.mode}</span>
+            <span style="font-size:0.8rem;font-weight:700;color:#64748b;">Question ${roundIdx + 1} / ${roundQuestions.length}</span>
+          </div>
+          <h3 style="margin:0 0 1rem;font-size:1.15rem;font-weight:800;">${q.q}</h3>
+          <div class="gate-options" id="arcadeOpts"></div>
+        `;
+
+        const optsEl = gameAreaEl.querySelector('#arcadeOpts');
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gate-opt';
+          btn.innerHTML = `<span class="gate-opt-key">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+          btn.addEventListener('click', () => {
+            clearInterval(gameTimerId);
+            const all = optsEl.querySelectorAll('.gate-opt');
+            all.forEach(b => (b.disabled = true));
+            if (idx === q.answer) {
+              btn.classList.add('correct');
+              score += 10 * streak;
+              streak = Math.min(streak + 1, 5);
+            } else {
+              btn.classList.add('incorrect');
+              all[q.answer].classList.add('correct');
+              streak = 1;
+            }
+            gameScoreEl.textContent = String(score);
+            gameStreakEl.textContent = `x${streak}`;
+            setTimeout(() => {
+              roundIdx++;
+              renderRoundQuestion();
+            }, 850);
+          });
+          optsEl.appendChild(btn);
+        });
+
+        gameTimerId = setInterval(() => {
+          timeLeft--;
+          gameTimerEl.textContent = `${Math.max(0, timeLeft)}s`;
+          gameTimerBarEl.style.width = `${Math.max(0, (timeLeft / 15) * 100)}%`;
+          if (timeLeft <= 0) {
+            clearInterval(gameTimerId);
+            streak = 1;
+            gameStreakEl.textContent = 'x1';
+            roundIdx++;
+            renderRoundQuestion();
+          }
+        }, 1000);
+      }
+
+      document.getElementById('startGameBtn').addEventListener('click', startGame);
+
+      /* ---------------------------------------------------------
+         5. MOBILE MENU TOGGLE
+         --------------------------------------------------------- */
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+      /* ---------------------------------------------------------
+         INIT
+         --------------------------------------------------------- */
+      renderGateQuestion();
+      renderFilterPills();
+      renderCourses();
+      updateOverallStats();
+      renderLabTabs();
+      renderLab();
+      renderGameModes();
+      updateXpUi();
+    })();
+  </script>
+</body>
+</html>
